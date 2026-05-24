@@ -1,0 +1,159 @@
+@model well_fresh_pharma.Models.Order
+@using well_fresh_pharma.Helpers
+@{
+    ViewData["Title"] = "Order Details";
+    var steps = new[] { "Pending", "Processing", "Confirmed", "Shipped", "Delivered" };
+    int cur = Array.IndexOf(steps, Model.Status);
+    bool cancelled = Model.Status == "Cancelled";
+    int? linkedSaleId = ViewBag.LinkedSaleId as int?;
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="container py-4" style="max-width:860px;">
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger no-print animate-in">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success no-print animate-in">@TempData["Success"]</div>
+    }
+
+    <!-- Header -->
+    <div class="no-print d-flex justify-content-between align-items-center mb-4 animate-in">
+        <div class="page-title mb-0">Order @Model.OrderNumber</div>
+        <div class="d-flex gap-2 flex-wrap">
+            @if (linkedSaleId.HasValue)
+            {
+                <a asp-action="OrderInvoice" asp-route-id="@linkedSaleId.Value"
+                   class="btn btn-sm btn-outline-primary">🧾 Invoice</a>
+            }
+            <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">🖨 Print</button>
+            @if (isAdmin)
+            {
+                <a asp-action="Manage" class="btn btn-sm btn-outline-secondary">← All Orders</a>
+            }
+            else
+            {
+                <a asp-action="MyOrders" class="btn btn-sm btn-outline-secondary">← My Orders</a>
+            }
+        </div>
+    </div>
+
+    <!-- Tracker -->
+    @if (!cancelled)
+    {
+        <div class="card shadow-sm mb-4 animate-in2" style="border-radius:12px; border:none;">
+            <div class="card-body p-4">
+                <h6 class="text-uppercase text-muted mb-3" style="font-size:.75rem; letter-spacing:.08em; font-weight:700;">Delivery Status</h6>
+                <div class="tracker">
+                    @for (int i = 0; i < steps.Length; i++)
+                    {
+                        string cls  = i < cur ? "done" : (i == cur ? "active" : "");
+                        string icon = i < cur ? "✓" : (i == cur ? "●" : "○");
+                        <div class="tracker-step @cls">
+                            <div class="tracker-circle">@icon</div>
+                            <div class="tracker-label">@steps[i]</div>
+                        </div>
+                    }
+                </div>
+                @if (Model.StatusNote != null)
+                {
+                    <p class="text-center text-muted mb-1 mt-3" style="font-size:.88rem;">@Model.StatusNote</p>
+                }
+                @if (Model.StatusUpdatedAt.HasValue)
+                {
+                    <p class="text-center text-muted mb-0" style="font-size:.78rem;">
+                        Last updated: @Model.StatusUpdatedAt.Value.ToString("dd MMM yyyy HH:mm")
+                    </p>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger animate-in2" style="border-radius:12px;">
+            ❌ This order was <strong>Cancelled</strong>.
+            @if (Model.StatusNote != null) { <span>@Model.StatusNote</span> }
+        </div>
+    }
+
+    <!-- Cancel form (customer only, Pending only) -->
+    @if (!isAdmin && Model.Status == "Pending")
+    {
+        <div class="card border-danger mb-4 no-print animate-in2" style="border-radius:12px;">
+            <div class="card-body py-3">
+                <form asp-action="CancelOrder" method="post"
+                      onsubmit="return confirm('Are you sure you want to cancel this order?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="d-flex gap-2 align-items-center flex-wrap">
+                        <input type="text" name="reason" class="form-control form-control-sm"
+                               style="max-width:280px;" placeholder="Reason (optional)" />
+                        <button class="btn btn-sm btn-outline-danger">Cancel This Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    <!-- Order Info -->
+    <div class="card shadow-sm mb-4 animate-in3" style="border-radius:12px; border:none;">
+        <div class="card-body p-4">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="mb-2"><strong>Customer:</strong> @Model.CustomerName</div>
+                    <div class="mb-2"><strong>Phone:</strong> @Model.CustomerPhone</div>
+                    <div class="mb-2"><strong>Email:</strong> @Model.CustomerEmail</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="mb-2"><strong>Order Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy HH:mm")</div>
+                    <div class="mb-2"><strong>Order #:</strong> @Model.OrderNumber</div>
+                    <div class="mb-2">
+                        <strong>Status:</strong>
+                        <span class="ms-1 status-badge badge-@Model.Status">@Model.Status</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items -->
+    <div class="card shadow-sm mb-4 animate-in3" style="border-radius:12px; border:none;">
+        <div class="card-body p-4">
+            <h5 class="mb-3" style="color:var(--teal-dark); font-weight:700;">Items Ordered</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Medicine</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Unit Price</th>
+                            <th class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var d in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@d.ProductName</td>
+                            <td class="text-end">@d.Quantity</td>
+                            <td class="text-end">@CurrencyHelper.ToTaka(d.UnitPrice)</td>
+                            <td class="text-end fw-bold">@CurrencyHelper.ToTaka(d.TotalPrice)</td>
+                        </tr>
+                    }
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <td colspan="3" class="text-end fw-bold">Grand Total</td>
+                            <td class="text-end fw-bold" style="color:var(--teal); font-size:1.1rem;">
+                                @CurrencyHelper.ToTaka(Model.TotalAmount)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

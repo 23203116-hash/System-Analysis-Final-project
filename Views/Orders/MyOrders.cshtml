@@ -1,0 +1,83 @@
+@model List<well_fresh_pharma.Models.Order>
+@using well_fresh_pharma.Helpers
+@{ ViewData["Title"] = "My Orders"; var steps = new[] { "Pending","Processing","Confirmed","Shipped","Delivered" }; }
+
+<div class="container py-4" style="max-width:860px;">
+    <div class="page-title animate-in">My Orders</div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 animate-in">
+            <div style="font-size:5rem;">📦</div>
+            <p class="text-muted mt-2 mb-3">You haven't placed any orders yet.</p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-teal px-4">Browse Medicines</a>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+        @{ int idx = 0; }
+        @foreach (var order in Model)
+        {
+            int cur = Array.IndexOf(steps, order.Status);
+            bool cancelled = order.Status == "Cancelled";
+            string animCls = idx == 0 ? "animate-in" : idx == 1 ? "animate-in2" : "animate-in3";
+            idx++;
+
+            <div class="order-card p-0 @animCls">
+                <div class="card-body p-4">
+                    <!-- Header row -->
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                        <div>
+                            <span class="fw-bold" style="color:var(--teal-dark); font-size:1rem;">@order.OrderNumber</span>
+                            <span class="ms-2 status-badge badge-@order.Status">@order.Status</span>
+                            <br /><small class="text-muted">Placed @order.OrderDate.ToString("dd MMM yyyy, HH:mm")</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold" style="font-size:1.1rem; color:var(--teal);">@CurrencyHelper.ToTaka(order.TotalAmount)</div>
+                            <small class="text-muted">@order.OrderDetails.Sum(d => d.Quantity) unit(s)</small>
+                        </div>
+                    </div>
+
+                    <!-- Tracker -->
+                    @if (!cancelled)
+                    {
+                        <div class="mini-tracker mb-3">
+                            @for (int i = 0; i < steps.Length; i++)
+                            {
+                                string cls  = i < cur ? "done" : (i == cur ? "active" : "");
+                                string icon = i < cur ? "✓" : (i == cur ? "●" : "");
+                                <div class="mini-step @cls">
+                                    <div class="mini-circle">@icon</div>
+                                    <div class="mini-label">@steps[i]</div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger py-1 px-3 mb-3" style="font-size:.85rem; border-radius:8px;">
+                            ❌ Cancelled@(order.StatusNote != null ? $" — {order.StatusNote}" : "")
+                        </div>
+                    }
+
+                    <!-- Items chips -->
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        @foreach (var d in order.OrderDetails.Take(3))
+                        {
+                            <span class="badge bg-light text-dark border" style="font-weight:500;">@d.ProductName × @d.Quantity</span>
+                        }
+                        @if (order.OrderDetails.Count > 3)
+                        {
+                            <span class="badge bg-light text-muted border">+@(order.OrderDetails.Count - 3) more</span>
+                        }
+                    </div>
+
+                    <a asp-action="Details" asp-route-id="@order.Id"
+                       class="btn btn-sm btn-outline-primary">View Details →</a>
+                </div>
+            </div>
+        }
+        </div>
+    }
+</div>

@@ -1,0 +1,194 @@
+@model List<well_fresh_pharma.Models.Order>
+@using well_fresh_pharma.Helpers
+@{
+    ViewData["Title"] = "Manage Orders";
+    string[] statuses = ["Pending", "Processing", "Confirmed", "Shipped", "Delivered", "Cancelled"];
+    var invoiced    = ViewBag.InvoicedOrderNumbers as HashSet<string> ?? new HashSet<string>();
+    var invoiceSaleIds = ViewBag.InvoiceSaleIds as Dictionary<string, int> ?? new Dictionary<string, int>();
+}
+
+<div class="container-fluid py-4 px-4">
+    <div class="page-title animate-in">Manage Online Orders</div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger animate-in">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success animate-in">@TempData["Success"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted animate-in">
+            <div style="font-size:4rem;">📭</div>
+            <p class="mt-2">No orders yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive animate-in2">
+            <table class="table table-modern align-middle mb-0" style="border-radius:12px; overflow:hidden;">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th style="min-width:340px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var order in Model)
+                {
+                    var invoiceKey = "ORD-INV-" + order.OrderNumber;
+                    var isInvoiced = invoiced.Contains(invoiceKey);
+                    invoiceSaleIds.TryGetValue(invoiceKey, out int saleId);
+
+                    <tr>
+                        <td>
+                            <strong style="color:var(--teal-dark);">@order.OrderNumber</strong>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">@order.CustomerName</div>
+                            <small class="text-muted">@order.CustomerPhone</small><br />
+                            <small class="text-muted">@order.CustomerEmail</small>
+                        </td>
+                        <td>
+                            <div>@order.OrderDate.ToString("dd MMM yyyy")</div>
+                            <small class="text-muted">@order.OrderDate.ToString("HH:mm")</small>
+                        </td>
+                        <td>
+                            <span class="fw-semibold">@order.OrderDetails.Count</span> item(s)<br />
+                            <small class="text-muted">@order.OrderDetails.Sum(d => d.Quantity) units</small>
+                        </td>
+                        <td><strong>@CurrencyHelper.ToTaka(order.TotalAmount)</strong></td>
+                        <td>
+                            <span class="status-badge badge-@order.Status">@order.Status</span>
+                            @if (order.StatusNote != null)
+                            {
+                                <br /><small class="text-muted" style="font-size:.72rem;">@order.StatusNote</small>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+
+                                @if (order.Status == "Pending" && !isInvoiced)
+                                {
+                                    <form asp-action="ConfirmOrder" method="post"
+                                          onsubmit="return confirm('Confirm @order.OrderNumber? Stock will be deducted and invoice generated.');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@order.Id" />
+                                        <button class="btn btn-sm btn-success fw-semibold">✔ Confirm &amp; Invoice</button>
+                                    </form>
+                                }
+
+                                @if (isInvoiced && saleId > 0)
+                                {
+                                    <a asp-action="OrderInvoice" asp-route-id="@saleId"
+                                       class="btn btn-sm btn-outline-primary">🧾 Invoice</a>
+                                }
+
+                                <form asp-action="UpdateStatus" method="post" class="d-flex gap-1 align-items-center"
+                                      data-order-status-form="true" data-current-status="@order.Status" data-order-number="@order.OrderNumber">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <input type="hidden" name="force" value="false" />
+                                    <select name="status" class="form-select form-select-sm" style="width:128px;">
+                                        @foreach (var s in statuses)
+                                        {
+                                            if (s == order.Status)
+                                            { <option value="@s" selected>@s</option> }
+                                            else
+                                            { <option value="@s">@s</option> }
+                                        }
+                                    </select>
+                                    <input type="text" name="statusNote" class="form-control form-control-sm"
+                                           style="width:100px;" placeholder="Note" />
+                                    <button class="btn btn-sm btn-primary">Save</button>
+                                </form>
+
+                                <a asp-action="Details" asp-route-id="@order.Id"
+                                   class="btn btn-sm btn-outline-secondary">Details</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const flow = ["Pending", "Processing", "Confirmed", "Shipped", "Delivered"];
+            const idx = (s) => flow.indexOf(s);
+
+            const formatList = (items) => {
+                if (!items || items.length === 0) return "";
+                if (items.length === 1) return items[0];
+                if (items.length === 2) return `${items[0]} and ${items[1]}`;
+                return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+            };
+
+            document.querySelectorAll('form[data-order-status-form="true"]').forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    const current = (form.dataset.currentStatus || "").trim();
+                    const orderNo = (form.dataset.orderNumber || "this order").trim();
+                    const statusSelect = form.querySelector('select[name="status"]');
+                    const forceInput = form.querySelector('input[name="force"]');
+                    if (!statusSelect || !forceInput) return;
+
+                    const requested = (statusSelect.value || "").trim();
+                    forceInput.value = "false";
+
+                    if (!requested || requested === current) return;
+
+                    if (requested === "Cancelled") {
+                        const ok = confirm(`Cancel ${orderNo}?`);
+                        if (!ok) {
+                            e.preventDefault();
+                            return;
+                        }
+                        forceInput.value = "true";
+                        return;
+                    }
+
+                    const ci = idx(current);
+                    const ri = idx(requested);
+                    if (ci === -1 || ri === -1) {
+                        // Let server handle unknown statuses.
+                        return;
+                    }
+
+                    if (ri < ci) {
+                        alert(`You can’t move status backwards (${current} → ${requested}).`);
+                        e.preventDefault();
+                        return;
+                    }
+
+                    const delta = ri - ci;
+                    if (delta > 1) {
+                        const skippedSteps = flow.slice(ci + 1, ri);
+                        const skippedText = formatList(skippedSteps);
+                        const ok = confirm(
+                            `You’re changing ${orderNo} from ${current} to ${requested}.\n\n` +
+                            `Have you completed the following step(s): ${skippedText}?\n\n` +
+                            `Press OK to continue, or Cancel to keep the current status.`
+                        );
+                        if (!ok) {
+                            e.preventDefault();
+                            return;
+                        }
+                        forceInput.value = "true";
+                    }
+                });
+            });
+        })();
+    </script>
+}

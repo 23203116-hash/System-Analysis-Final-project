@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Well Fresh Pharma</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/well_fresh_pharma.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-teal: #1E8B8C;
+            --dark-teal: #145A5B;
+            --sage-green: #A8C686;
+            --light-yellow: #E8E8C8;
+            --cream: #F5F5DC;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-teal) 0%, var(--dark-teal) 100%) !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,.15);
+            padding: 10px 0;
+            position: relative;
+            z-index: 1060;
+        }
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity .2s;
+        }
+        .navbar-brand:hover { opacity: .88; }
+        .navbar-brand::before { content: "💊"; font-size: 1.4rem; }
+        .nav-link {
+            color: rgba(255,255,255,.9) !important;
+            font-weight: 500;
+            padding: 6px 14px !important;
+            border-radius: 6px;
+            transition: all .2s;
+        }
+        .nav-link:hover { color: #fff !important; background: rgba(255,255,255,.12); }
+        .nav-link.active-link { background: rgba(255,255,255,.18); color: #fff !important; }
+
+        .btn-nav-login {
+            color: var(--sage-green) !important;
+            border: 2px solid var(--sage-green);
+            border-radius: 6px;
+            padding: 5px 14px !important;
+            transition: all .2s;
+        }
+        .btn-nav-login:hover { background: var(--sage-green); color: #333 !important; }
+        .btn-nav-register {
+            background: var(--sage-green);
+            color: #333 !important;
+            border-radius: 6px;
+            padding: 5px 14px !important;
+            transition: all .2s;
+        }
+        .btn-nav-register:hover { background: #96b574; }
+
+        .dropdown-menu {
+            background: #fff;
+            border: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,.12);
+            border-radius: 10px;
+            padding: 6px;
+            animation: fadeInUp .2s ease;
+            z-index: 1070;
+        }
+        .dropdown-item {
+            border-radius: 6px;
+            padding: 8px 14px;
+            transition: all .15s;
+            font-size: .93rem;
+        }
+        .dropdown-item:hover { background: var(--light-yellow); color: var(--primary-teal); }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, var(--dark-teal) 0%, var(--primary-teal) 100%);
+            color: #fff;
+            margin-top: 60px;
+            padding: 48px 0 24px;
+        }
+        .footer h5 { font-weight: 700; margin-bottom: 14px; }
+        .footer a { color: var(--sage-green); text-decoration: none; transition: color .2s; }
+        .footer a:hover { color: var(--light-yellow); }
+        .footer ul { list-style: none; padding: 0; margin: 0; }
+        .footer ul li { margin-bottom: 8px; }
+        .footer-divider { border-color: rgba(255,255,255,.15); margin: 24px 0 16px; }
+
+        /* Page transition */
+        main { animation: fadeIn .3s ease; }
+    </style>
+</head>
+<body>
+@{
+    var ctrl   = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var hideFooter = ctrl.Equals("Account", StringComparison.OrdinalIgnoreCase)
+        && (action.Equals("Login", StringComparison.OrdinalIgnoreCase)
+         || action.Equals("AdminLogin", StringComparison.OrdinalIgnoreCase)
+         || action.Equals("ForgotPassword", StringComparison.OrdinalIgnoreCase)
+         || action.Equals("ForgotPasswordConfirmation", StringComparison.OrdinalIgnoreCase)
+         || action.Equals("ResetPassword", StringComparison.OrdinalIgnoreCase));
+
+    string NavCls(string c, string a = "") =>
+        ctrl.Equals(c, StringComparison.OrdinalIgnoreCase) &&
+        (string.IsNullOrEmpty(a) || action.Equals(a, StringComparison.OrdinalIgnoreCase))
+        ? "nav-link active-link" : "nav-link";
+}
+<header>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Well Fresh Pharma</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item">
+                        <a class="@NavCls("Home","Index")" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="@NavCls("Products")" asp-controller="Products" asp-action="Index">Browse Medicines</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="@NavCls("Cart")" asp-controller="Cart" asp-action="Index">
+                            <span class="nav-cart-wrap">
+                                🛒 Cart
+                            </span>
+                        </a>
+                    </li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                👤 @User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard">🏠 Admin Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Orders" asp-action="Manage">📦 Manage Orders</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Billing" asp-action="Pos">🧾 Billing POS</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                }
+                                <li><a class="dropdown-item" asp-controller="Orders" asp-action="MyOrders">📋 My Orders</a></li>
+                                <li><a class="dropdown-item" asp-controller="Prescriptions" asp-action="My">💊 My Prescriptions</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">🚪 Logout</a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link btn-nav-login" asp-controller="Account" asp-action="Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn-nav-register" asp-controller="Account" asp-action="Register">Register</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main role="main">
+    @RenderBody()
+</main>
+
+@if (!hideFooter)
+{
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5>💊 Well Fresh Pharma</h5>
+                <p style="opacity:.85; font-size:.93rem;">Your trusted pharmacy partner for quality medicines and healthcare products.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a asp-controller="Products" asp-action="Index">Browse All Medicines</a></li>
+                    <li><a asp-controller="Orders" asp-action="MyOrders">Track My Order</a></li>
+                    <li><a asp-controller="Prescriptions" asp-action="My">Upload Prescription</a></li>
+                    <li><a href="tel:01750607080">Call Support</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Customer Support</h5>
+                <p>📞 <a href="tel:01750607080">01750607080</a></p>
+                <p>📧 <a href="mailto:support@wellfreshpharma.com">support@wellfreshpharma.com</a></p>
+                <p style="opacity:.8;">⏰ Available 09 AM – 10 PM (Daily)</p>
+            </div>
+        </div>
+        <hr class="footer-divider" />
+        <div class="text-center" style="opacity:.75; font-size:.88rem;">
+            &copy; 2026 Well Fresh Pharma &mdash;
+            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+}
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

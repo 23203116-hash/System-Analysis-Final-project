@@ -1,0 +1,54 @@
+@model List<well_fresh_pharma.Models.Sale>
+@using well_fresh_pharma.Helpers
+@{ ViewData["Title"] = "Sales History"; }
+
+<div class="container-fluid py-4 px-4">
+    <div class="page-title animate-in">Sales History</div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted animate-in"><div style="font-size:4rem;">📊</div><p class="mt-2">No sales recorded yet.</p></div>
+    }
+    else
+    {
+        <div class="card shadow-sm animate-in2" style="border-radius:12px;border:none;">
+            <div class="table-responsive">
+                <table class="table table-modern align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Payment</th>
+                            <th class="text-end">Subtotal</th>
+                            <th class="text-end">Grand Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        <tr>
+                            <td><span class="fw-semibold" style="color:var(--teal-dark);">@sale.InvoiceNumber</span></td>
+                            <td>
+                                <div class="fw-semibold">@sale.CustomerName</div>
+                                <small class="text-muted">@sale.CustomerPhone</small>
+                            </td>
+                            <td>
+                                <div>@sale.SaleDate.ToString("dd MMM yyyy")</div>
+                                <small class="text-muted">@sale.SaleDate.ToString("HH:mm")</small>
+                            </td>
+                            <td><span class="badge bg-light text-dark border">@sale.PaymentMethod</span></td>
+                            <td class="text-end">@CurrencyHelper.ToTaka(sale.Subtotal)</td>
+                            <td class="text-end fw-bold" style="color:var(--teal);">@CurrencyHelper.ToTaka(sale.GrandTotal)</td>
+                            <td>
+                                <a asp-action="Invoice" asp-route-id="@sale.Id" class="btn btn-sm btn-outline-primary">🧾 View</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

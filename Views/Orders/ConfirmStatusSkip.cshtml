@@ -1,0 +1,41 @@
+@model well_fresh_pharma.Models.OrderStatusSkipConfirmViewModel
+@{
+    ViewData["Title"] = "Confirm Status Change";
+    var skipped = (Model.SkippedSteps ?? new List<string>()).Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+    string skippedText = skipped.Count == 0 ? "(none)" : string.Join(", ", skipped);
+}
+
+<div class="container py-4" style="max-width:760px;">
+    <div class="page-title animate-in">Confirm Status Change</div>
+
+    <div class="alert alert-warning animate-in2" style="border-radius:12px;">
+        <div class="fw-semibold">This change skips delivery steps.</div>
+        <div class="mt-1">
+            Order <strong>@Model.OrderNumber</strong>: <strong>@Model.CurrentStatus</strong> → <strong>@Model.RequestedStatus</strong>
+        </div>
+        <div class="mt-2" style="font-size:.95rem;">
+            Skipped step(s): <strong>@skippedText</strong>
+        </div>
+    </div>
+
+    <div class="card shadow-sm animate-in3" style="border-radius:12px; border:none;">
+        <div class="card-body p-4">
+            <p class="text-muted mb-3" style="font-size:.95rem;">
+                Only continue if those skipped steps are completed.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <form asp-action="UpdateStatus" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="status" value="@Model.RequestedStatus" />
+                    <input type="hidden" name="statusNote" value="@Model.StatusNote" />
+                    <input type="hidden" name="force" value="true" />
+                    <button type="submit" class="btn btn-warning fw-semibold">Yes, skip and update</button>
+                </form>
+
+                <a asp-action="Manage" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>

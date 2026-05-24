@@ -1,0 +1,67 @@
+@model List<well_fresh_pharma.Models.Prescription>
+@{ ViewData["Title"] = "Manage Prescriptions"; }
+
+<div class="container-fluid py-4 px-4">
+    <div class="page-title animate-in">Manage Prescriptions</div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted animate-in"><div style="font-size:4rem;">📋</div><p class="mt-2">No prescriptions submitted yet.</p></div>
+    }
+    else
+    {
+        <div class="card shadow-sm animate-in2" style="border-radius:12px;border:none;">
+            <div class="table-responsive">
+                <table class="table table-modern align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Uploaded</th>
+                            <th>File</th>
+                            <th>Status</th>
+                            <th style="min-width:280px;">Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        string badgeClass = item.Status switch {
+                            "Approved" => "bg-success",
+                            "Rejected" => "bg-danger",
+                            _ => "bg-warning text-dark"
+                        };
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@item.User?.FullName</div>
+                                <small class="text-muted">@item.User?.Email</small>
+                            </td>
+                            <td>
+                                <div>@item.UploadDate.ToString("dd MMM yyyy")</div>
+                                <small class="text-muted">@item.UploadDate.ToString("HH:mm")</small>
+                            </td>
+                            <td><a href="@item.FilePath" target="_blank" class="btn btn-sm btn-outline-secondary">📄 Open</a></td>
+                            <td><span class="badge @badgeClass" style="font-size:.78rem;padding:4px 10px;border-radius:20px;">@item.Status</span></td>
+                            <td>
+                                <form asp-action="UpdateStatus" method="post" class="d-flex gap-2 align-items-center">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <select name="status" class="form-select form-select-sm" style="width:120px;">
+                                        @foreach (var s in new[]{"Pending","Approved","Rejected"})
+                                        {
+                                            if (s == item.Status) { <option value="@s" selected>@s</option> }
+                                            else { <option value="@s">@s</option> }
+                                        }
+                                    </select>
+                                    <input type="text" name="adminNote" class="form-control form-control-sm"
+                                           style="width:120px;" placeholder="Note" />
+                                    <button class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

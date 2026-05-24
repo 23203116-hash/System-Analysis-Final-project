@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink: 24 24 27;         /* zinc-900 */
+  --muted: 113 113 122;    /* zinc-500 */
+  --glass-strong: 255 255 255;
+  --glass-soft: 245 245 245;
+}
+
+html,body,#root{height:100%;}
+body{
+  @apply bg-zinc-50 text-zinc-900 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
+}
+
+/* glassmorphism card */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--glass-strong) / 0.70),
+    rgb(var(--glass-soft) / 0.55)
+  );
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgb(255 255 255 / 0.55);
+}
+
+.transition-smooth{transition: all 200ms cubic-bezier(.2,.8,.2,1);} 
+
+@layer components {
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-zinc-900/10 focus:ring-offset-2 focus:ring-offset-zinc-50;
+  }
+}

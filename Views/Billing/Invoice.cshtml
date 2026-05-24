@@ -1,0 +1,86 @@
+@model well_fresh_pharma.Models.Sale
+@using well_fresh_pharma.Helpers
+@{ ViewData["Title"] = "Invoice #" + Model.InvoiceNumber; }
+
+<style>
+@@media print {
+    .no-print { display:none !important; }
+    body { background:#fff; }
+    .invoice-wrap { box-shadow:none !important; border:none !important; }
+}
+</style>
+
+<div class="container py-4">
+    <div class="no-print mb-3 d-flex gap-2">
+        <button onclick="window.print()" class="btn btn-teal">🖨 Print</button>
+        <a asp-action="History" class="btn btn-outline-secondary">← Sales History</a>
+    </div>
+
+    <div class="invoice-wrap" style="max-width:760px;margin:auto;border:1px solid #e0e0e0;border-radius:12px;padding:36px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.08);">
+        <div class="text-center mb-4">
+            <h2 style="color:var(--teal);font-weight:800;letter-spacing:-.5px;">💊 WELL FRESH PHARMA</h2>
+            <p class="text-muted mb-0" style="font-size:.9rem;">Phone: 01750607080 | support@wellfreshpharma.com</p>
+            <hr style="border-color:#e0e0e0;margin:16px 0 8px;" />
+            <span class="badge" style="background:var(--teal-light);color:var(--teal-dark);font-size:.8rem;padding:5px 14px;border-radius:20px;">POS INVOICE</span>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-6">
+                <div class="text-muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;">Invoice Details</div>
+                <div class="mt-1"><strong>#@Model.InvoiceNumber</strong></div>
+                <div class="text-muted" style="font-size:.88rem;">@Model.SaleDate.ToString("dd MMM yyyy, HH:mm")</div>
+                <div class="mt-1"><span class="badge bg-light text-dark border">@Model.PaymentMethod</span></div>
+            </div>
+            <div class="col-6 text-end">
+                <div class="text-muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;">Customer</div>
+                <div class="mt-1 fw-semibold">@Model.CustomerName</div>
+                <div class="text-muted" style="font-size:.88rem;">@Model.CustomerPhone</div>
+            </div>
+        </div>
+
+        <table class="table table-bordered" style="border-radius:8px;overflow:hidden;">
+            <thead style="background:var(--teal-light);">
+                <tr>
+                    <th style="color:var(--teal-dark);">#</th>
+                    <th style="color:var(--teal-dark);">Medicine</th>
+                    <th class="text-end" style="color:var(--teal-dark);">Qty</th>
+                    <th class="text-end" style="color:var(--teal-dark);">Unit Price</th>
+                    <th class="text-end" style="color:var(--teal-dark);">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+            @{ int r = 1; }
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td class="text-muted">@(r++)</td>
+                    <td class="fw-semibold">@item.ProductName</td>
+                    <td class="text-end">@item.Quantity</td>
+                    <td class="text-end">@CurrencyHelper.ToTaka(item.UnitPrice)</td>
+                    <td class="text-end fw-semibold">@CurrencyHelper.ToTaka(item.TotalPrice)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-end mt-2">
+            <div style="min-width:220px;">
+                <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Subtotal</span><span>@CurrencyHelper.ToTaka(Model.Subtotal)</span></div>
+                @if (Model.DiscountAmount > 0)
+                {
+                    <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Discount</span><span class="text-danger">-@CurrencyHelper.ToTaka(Model.DiscountAmount)</span></div>
+                }
+                @if (Model.TaxAmount > 0)
+                {
+                    <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Tax</span><span>+@CurrencyHelper.ToTaka(Model.TaxAmount)</span></div>
+                }
+                <div class="d-flex justify-content-between py-2 mt-1">
+                    <span class="fw-bold">Grand Total</span>
+                    <span class="fw-bold" style="font-size:1.2rem;color:var(--teal);">@CurrencyHelper.ToTaka(Model.GrandTotal)</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-muted mt-4 mb-0" style="font-size:.82rem;">Thank you for your business! — Well Fresh Pharma</p>
+    </div>
+</div>

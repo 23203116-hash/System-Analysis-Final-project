@@ -1,0 +1,123 @@
+[
+  {
+    "ProductId": 1,
+    "ProductName": "Aspirin",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3ANature%27s_Remedy_tablets_with_Acetylsalicylic_Acid_tablets_by_Upjohn_Company_-_Mount_Angel_Abbey_Museum_-_Mount_Angel_Abbey_-_Mount_Angel%2C_Oregon_-_DSC00039.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Daderot\u0022 title=\u0022User:Daderot\u0022\u003EDaderot\u003C/a\u003E",
+    "License": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "DownloadedAtUtc": "2026-05-24T03:34:29.6128906Z",
+    "LocalPath": "/images/medicines/auto/p1.jpg"
+  },
+  {
+    "ProductId": 2,
+    "ProductName": "Amoxicillin 500mg",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3AGeneric_amoxicillin-clavulanic_acid_tablets_with_875mg_amoxicillin.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Ragesoss\u0022 title=\u0022User:Ragesoss\u0022\u003ESage Ross\u003C/a\u003E",
+    "License": "CC BY-SA 3.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "DownloadedAtUtc": "2026-05-24T03:34:31.5348166Z",
+    "LocalPath": "/images/medicines/auto/p2.jpg"
+  },
+  {
+    "ProductId": 3,
+    "ProductName": "Vitamin D3",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3APrenatal_vitamin_tablets.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Ragesoss\u0022 title=\u0022User:Ragesoss\u0022\u003ERagesoss\u003C/a\u003E",
+    "License": "CC BY-SA 3.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "DownloadedAtUtc": "2026-05-24T03:34:32.7573686Z",
+    "LocalPath": "/images/medicines/auto/p3.jpg"
+  },
+  {
+    "ProductId": 5,
+    "ProductName": "Napa",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3AThiocolchicoside-Aceclofenac-Paracetamol_Tablet_-_Howrah_20170920111151.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Gangulybiswarup\u0022 title=\u0022User:Gangulybiswarup\u0022\u003EBiswarup Ganguly\u003C/a\u003E",
+    "License": "CC BY 3.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "DownloadedAtUtc": "2026-05-24T03:37:50.4142405Z",
+    "LocalPath": "/images/medicines/auto/p5.jpg"
+  },
+  {
+    "ProductId": 7,
+    "ProductName": "Ceevit",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3ATitration_of_ascorbic_acid_in_tablet_-_Weighing.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/w/index.php?title=User:Gatto.Barbara\u0026amp;action=edit\u0026amp;redlink=1\u0022 class=\u0022new\u0022 title=\u0022User:Gatto.Barbara (page does not exist)\u0022\u003EGatto.Barbara\u003C/a\u003E",
+    "License": "CC BY-SA 4.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "DownloadedAtUtc": "2026-05-24T03:37:53.9723093Z",
+    "LocalPath": "/images/medicines/auto/p7.jpg"
+  },
+  {
+    "ProductId": 9,
+    "ProductName": "Paracetamol 500mg",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3AHydrocodoneAcetaminophenTablets.jpg",
+    "Author": "John Delano of \u003Ca href=\u0022https://en.wikipedia.org/wiki/Hammond,_Indiana\u0022 class=\u0022extiw\u0022 title=\u0022en:Hammond, Indiana\u0022\u003EHammond\u003C/a\u003E",
+    "License": "Attribution",
+    "LicenseUrl": null,
+    "DownloadedAtUtc": "2026-05-24T03:37:55.4034171Z",
+    "LocalPath": "/images/medicines/auto/p9.jpg"
+  },
+  {
+    "ProductId": 11,
+    "ProductName": "Aspirin 75mg",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3ANature%27s_Remedy_tablets_with_Acetylsalicylic_Acid_tablets_by_Upjohn_Company_-_Mount_Angel_Abbey_Museum_-_Mount_Angel_Abbey_-_Mount_Angel%2C_Oregon_-_DSC00039.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Daderot\u0022 title=\u0022User:Daderot\u0022\u003EDaderot\u003C/a\u003E",
+    "License": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "DownloadedAtUtc": "2026-05-24T03:34:37.9662635Z",
+    "LocalPath": "/images/medicines/auto/p11.jpg"
+  },
+  {
+    "ProductId": 12,
+    "ProductName": "Cetirizine 10mg",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3ACetirizine_tablets_under_the_brand_name_%C2%AB%D0%97%D0%BE%D0%B4%D0%B0%D0%BA%C2%BB.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/w/index.php?title=User:Issuial\u0026amp;action=edit\u0026amp;redlink=1\u0022 class=\u0022new\u0022 title=\u0022User:Issuial (page does not exist)\u0022\u003EIssuial\u003C/a\u003E",
+    "License": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "DownloadedAtUtc": "2026-05-24T03:34:39.7043226Z",
+    "LocalPath": "/images/medicines/auto/p12.jpg"
+  },
+  {
+    "ProductId": 17,
+    "ProductName": "Oral Rehydration Salts",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3AFirefighter_and_Ladder_Factory_nameplate%2C_2017_Feh%C3%A9rgyarmat.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/wiki/User:Globetrotter19\u0022 title=\u0022User:Globetrotter19\u0022\u003EGlobetrotter19\u003C/a\u003E",
+    "License": "CC BY-SA 3.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "DownloadedAtUtc": "2026-05-24T03:38:00.8688911Z",
+    "LocalPath": "/images/medicines/auto/p17.jpg"
+  },
+  {
+    "ProductId": 22,
+    "ProductName": "Salbutamol Inhaler",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3AVentolin_2mg.JPG",
+    "Author": "\u003Ca href=\u0022https://en.wikipedia.org/wiki/User:Kristoferb\u0022 class=\u0022extiw\u0022 title=\u0022en:User:Kristoferb\u0022\u003EKristoferb\u003C/a\u003E at en.wikipedia",
+    "License": "CC BY-SA 3.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "DownloadedAtUtc": "2026-05-24T05:38:20.5997423Z",
+    "LocalPath": "/images/medicines/auto/p22.jpg"
+  },
+  {
+    "ProductId": 23,
+    "ProductName": "Montelukast 10mg",
+    "Source": "Wikimedia Commons",
+    "PageUrl": "https://commons.wikimedia.org/wiki/File%3ATaicet-m.jpg",
+    "Author": "\u003Ca href=\u0022//commons.wikimedia.org/w/index.php?title=User:Taionremedies\u0026amp;action=edit\u0026amp;redlink=1\u0022 class=\u0022new\u0022 title=\u0022User:Taionremedies (page does not exist)\u0022\u003ETaionremedies\u003C/a\u003E",
+    "License": "CC BY-SA 4.0",
+    "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "DownloadedAtUtc": "2026-05-24T03:38:07.0623587Z",
+    "LocalPath": "/images/medicines/auto/p23.jpg"
+  }
+]

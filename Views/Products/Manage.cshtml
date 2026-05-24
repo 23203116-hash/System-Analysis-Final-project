@@ -1,0 +1,69 @@
+@model List<well_fresh_pharma.Models.Product>
+@using well_fresh_pharma.Helpers
+@{ ViewData["Title"] = "Manage Medicines"; }
+
+<div class="container-fluid py-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="page-title mb-0 animate-in">Manage Medicines</div>
+        <div class="d-flex gap-2">
+            <form asp-action="SeedDefault" method="post" class="m-0"
+                                    onsubmit="return confirm('Seed default medicines into the database? This will not duplicate existing items.');">
+                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-secondary animate-in">Seed Default Medicines</button>
+            </form>
+            <a asp-action="Create" class="btn btn-teal animate-in">+ Add Medicine</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success animate-in">@TempData["Success"]</div>
+    }
+
+    <div class="card shadow-sm animate-in2" style="border-radius:12px;border:none;">
+        <div class="table-responsive">
+            <table class="table table-modern align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Category</th>
+                        <th class="text-end">Unit Price</th>
+                        <th class="text-end">Packet Price</th>
+                        <th class="text-center">Stock</th>
+                        <th style="width:140px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold" style="color:var(--teal-dark);">@p.Name</div>
+                            <small class="text-muted">@p.GenericName</small>
+                        </td>
+                        <td><span class="badge" style="background:var(--teal-light);color:var(--teal-dark);font-size:.75rem;">@p.Category</span></td>
+                        <td class="text-end">@CurrencyHelper.ToTaka(p.UnitPrice)</td>
+                        <td class="text-end">@CurrencyHelper.ToTaka(p.PacketPrice)</td>
+                        <td class="text-center">
+                            <span class="fw-semibold @(p.StockQuantity <= 10 ? "text-danger" : "text-success")">
+                                @p.StockQuantity
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                <form asp-action="Delete" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@p.Id" />
+                                    <button class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete @p.Name?')">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

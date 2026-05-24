@@ -1,0 +1,87 @@
+@model well_fresh_pharma.Models.Sale
+@using well_fresh_pharma.Helpers
+@{
+    ViewData["Title"] = "Order Invoice";
+    Layout = "_Layout";
+}
+
+<style>
+@@media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .invoice-box { box-shadow: none !important; border: none !important; }
+}
+</style>
+
+<div class="container py-4">
+    <div class="no-print mb-3 d-flex gap-2">
+        <button onclick="window.print()" class="btn btn-primary">🖨 Print Invoice</button>
+        <a href="/Orders/Manage" class="btn btn-outline-secondary">← Back to Orders</a>
+    </div>
+
+    <div class="invoice-box" style="max-width:780px; margin:auto; border:1px solid #ddd; padding:32px; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.08);">
+        <div class="text-center mb-3">
+            <h2 style="color:#1E8B8C;">💊 WELL FRESH PHARMA</h2>
+            <p class="mb-0">Phone: 01750607080 | support@wellfreshpharma.com</p>
+            <hr />
+            <h5 class="text-uppercase text-muted">Online Order Invoice</h5>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-6">
+                <strong>Invoice #:</strong> @Model.InvoiceNumber<br />
+                <strong>Date:</strong> @Model.SaleDate.ToString("dd MMM yyyy HH:mm")<br />
+                <strong>Payment:</strong> @Model.PaymentMethod
+            </div>
+            <div class="col-6 text-end">
+                <strong>Customer:</strong> @Model.CustomerName<br />
+                <strong>Phone:</strong> @Model.CustomerPhone
+            </div>
+        </div>
+
+        <table class="table table-bordered">
+            <thead style="background:#f0f0f0;">
+                <tr>
+                    <th>#</th>
+                    <th>Medicine</th>
+                    <th class="text-end">Qty</th>
+                    <th class="text-end">Unit Price</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+            @{ int row = 1; }
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@(row++)</td>
+                    <td>@item.ProductName</td>
+                    <td class="text-end">@item.Quantity</td>
+                    <td class="text-end">@CurrencyHelper.ToTaka(item.UnitPrice)</td>
+                    <td class="text-end">@CurrencyHelper.ToTaka(item.TotalPrice)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-end">
+            <table style="min-width:220px;">
+                <tr><td>Subtotal</td><td class="text-end ps-4">@CurrencyHelper.ToTaka(Model.Subtotal)</td></tr>
+                @if (Model.DiscountAmount > 0)
+                {
+                    <tr><td>Discount</td><td class="text-end ps-4 text-danger">-@CurrencyHelper.ToTaka(Model.DiscountAmount)</td></tr>
+                }
+                @if (Model.TaxAmount > 0)
+                {
+                    <tr><td>Tax</td><td class="text-end ps-4">+@CurrencyHelper.ToTaka(Model.TaxAmount)</td></tr>
+                }
+                <tr style="border-top:2px solid #333;">
+                    <td><strong>Grand Total</strong></td>
+                    <td class="text-end ps-4"><strong>@CurrencyHelper.ToTaka(Model.GrandTotal)</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <p class="text-center mt-4 text-muted" style="font-size:13px;">Thank you for your order! — Well Fresh Pharma</p>
+    </div>
+</div>

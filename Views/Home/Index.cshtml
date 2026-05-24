@@ -1,0 +1,574 @@
+﻿@model List<Product>
+@using well_fresh_pharma.Helpers
+
+@{
+    ViewData["Title"] = "Well Fresh Pharma - First Choice Pharmacy in Bangladesh";
+}
+
+<!-- Hero Section -->
+<div class="hero-section" style="animation:fadeIn .5s ease;">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Well Fresh Pharma</h1>
+            <p>Your Trusted Pharmacy Partner</p>
+            <p class="tagline">Quality Medicines, Affordable Prices, Quick Delivery</p>
+        </div>
+        <div class="hero-search">
+            <form method="get" asp-controller="Home" asp-action="Index" style="display:flex; width:100%; gap:10px;">
+                <input type="text" name="search" value="@ViewBag.Search" placeholder="Search by Medicine Name / Generic..." class="search-input">
+                <button class="search-btn" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Service Cards -->
+<div class="quick-services">
+    <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>CALL TO ORDER</h3>
+        <p>09 AM TO 10 PM</p>
+        <p class="service-desc">Speak directly with our experts to place your order. Quick and easy!</p>
+        <a href="tel:01750607080" class="btn-service">Call Now</a>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">✓</div>
+        <h3>AUTHENTIC MEDICINE</h3>
+        <p>VERIFIED & CERTIFIED</p>
+        <p class="service-desc">Browse and buy prescription & OTC medicines online. Quick delivery to doorstep.</p>
+        <a asp-controller="Products" asp-action="Index" class="btn-service">Browse Now</a>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>SURGICAL PRODUCTS</h3>
+        <p>FULL RANGE</p>
+        <p class="service-desc">Explore our range of high-quality surgical supplies. Order now for reliable and swift delivery.</p>
+        <a asp-controller="Products" asp-action="Index" class="btn-service">Shop Now</a>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>UPLOAD PRESCRIPTION</h3>
+        <p>EASY PROCESS</p>
+        <p class="service-desc">Easily upload your prescription to order the required medicines. Secure and hassle-free.</p>
+        <a asp-controller="Prescriptions" asp-action="My" class="btn-service">Upload Now</a>
+    </div>
+</div>
+
+<!-- Featured Products Section -->
+<div class="products-section">
+    <div class="section-header">
+        <h2>Prescription Medicine</h2>
+        <a asp-controller="Products" asp-action="Index" class="view-all-btn">View All</a>
+    </div>
+
+    <div class="products-grid">
+        @if (Model != null && Model.Count > 0)
+        {
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
+                    <div class="product-image">
+                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" class="medicine-photo" />
+                        }
+                        else
+                        {
+                            <div class="placeholder-image">
+                                <span class="medicine-icon">💊</span>
+                            </div>
+                        }
+                        @if (product.IsAvailable)
+                        {
+                            <span class="stock-badge available">In Stock</span>
+                        }
+                        else
+                        {
+                            <span class="stock-badge unavailable">Out of Stock</span>
+                        }
+                    </div>
+                    <div class="product-info">
+                        <h4>@product.Name</h4>
+                        <p class="product-category">@product.Category</p>
+                        <p class="product-manufacturer">By @product.Manufacturer</p>
+                        
+                        <div class="pricing-info">
+                            <div class="price-item">
+                                <span class="price-label">Unit Price:</span>
+                                <span class="price">@CurrencyHelper.ToTaka(product.UnitPrice)</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">@(product.UnitsPerPacket) units Packet:</span>
+                                <span class="price packet-price">@CurrencyHelper.ToTaka(product.PacketPrice)</span>
+                            </div>
+                        </div>
+
+                        <div class="stock-info">
+                            <p>Stock: <strong>@product.StockQuantity units</strong></p>
+                        </div>
+
+                        @if (product.IsAvailable)
+                        {
+                            <form method="post" asp-controller="Cart" asp-action="Add">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button class="btn-add-to-cart" type="submit">Add to Cart</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="btn-notify" type="button">Out of Stock</button>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="color: #666; margin: 0;">No medicines found.</p>
+        }
+    </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<div class="why-choose-section">
+    <h2>Why Choose Well Fresh Pharma?</h2>
+    <div class="features-grid">
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>100% Authentic</h3>
+            <p>All medicines are verified and certified</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <h3>Quick Delivery</h3>
+            <p>Fast and reliable delivery to your doorstep</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💰</div>
+            <h3>Best Prices</h3>
+            <p>Competitive pricing with packet discounts</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">📞</div>
+            <h3>Customer Support</h3>
+            <p>24/7 customer service available</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Color Palette */
+    :root {
+        --primary-teal: #1E8B8C;
+        --dark-teal: #145A5B;
+        --sage-green: #A8C686;
+        --light-yellow: #E8E8C8;
+        --cream: #F5F5DC;
+        --white: #FFFFFF;
+        --text-dark: #333333;
+        --text-light: #666666;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, var(--primary-teal) 0%, var(--dark-teal) 100%);
+        color: var(--white);
+        padding: 40px 20px;
+        margin-bottom: 30px;
+    }
+
+    .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .hero-text p {
+        font-size: 1.1rem;
+        margin: 5px 0;
+    }
+
+    .tagline {
+        font-style: italic;
+        opacity: 0.95;
+    }
+
+    .hero-search {
+        margin-top: 25px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    .search-btn {
+        padding: 12px 20px;
+        background-color: var(--sage-green);
+        color: var(--text-dark);
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .search-btn:hover {
+        background-color: #96b574;
+    }
+
+    /* Quick Services */
+    .quick-services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+    }
+
+    .service-card {
+        background: linear-gradient(135deg, var(--light-yellow) 0%, var(--cream) 100%);
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+        color: var(--dark-teal);
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+    .service-card p {
+        color: var(--text-light);
+        margin: 8px 0;
+        font-size: 0.9rem;
+    }
+
+    .service-desc {
+        margin: 12px 0 !important;
+    }
+
+    .btn-service {
+        display: inline-block;
+        background-color: var(--primary-teal);
+        color: var(--white);
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        margin-top: 10px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .btn-service:hover {
+        background-color: var(--dark-teal);
+    }
+
+    /* Products Section */
+    .products-section {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 3px solid var(--primary-teal);
+        padding-bottom: 15px;
+    }
+
+    .section-header h2 {
+        color: var(--dark-teal);
+        margin: 0;
+        font-size: 1.8rem;
+    }
+
+    .view-all-btn {
+        background-color: var(--sage-green);
+        color: var(--text-dark);
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .view-all-btn:hover {
+        background-color: #96b574;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .product-image {
+        background: linear-gradient(135deg, var(--light-yellow) 0%, var(--cream) 100%);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .medicine-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+    }
+
+    .product-card:hover .medicine-photo { transform: scale(1.06); }
+
+    .placeholder-image {
+        font-size: 4rem;
+    }
+
+    .medicine-icon {
+        display: block;
+    }
+
+    .stock-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+    }
+
+    .stock-badge.available {
+        background-color: var(--sage-green);
+        color: var(--text-dark);
+    }
+
+    .stock-badge.unavailable {
+        background-color: #E74C3C;
+        color: var(--white);
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-info h4 {
+        color: var(--dark-teal);
+        margin: 0 0 8px 0;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    .product-category {
+        color: var(--sage-green);
+        font-size: 0.9rem;
+        margin: 4px 0;
+        font-weight: bold;
+    }
+
+    .product-manufacturer {
+        color: var(--text-light);
+        font-size: 0.85rem;
+        margin: 4px 0 12px 0;
+    }
+
+    .pricing-info {
+        background-color: var(--cream);
+        padding: 12px;
+        border-radius: 4px;
+        margin: 12px 0;
+    }
+
+    .price-item {
+        display: flex;
+        justify-content: space-between;
+        margin: 6px 0;
+        font-size: 0.9rem;
+    }
+
+    .price-label {
+        color: var(--text-light);
+    }
+
+    .price {
+        color: var(--primary-teal);
+        font-weight: bold;
+    }
+
+    .packet-price {
+        font-size: 1.1rem;
+        color: var(--dark-teal);
+    }
+
+    .stock-info {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        margin: 10px 0;
+    }
+
+    .stock-info strong {
+        color: var(--primary-teal);
+    }
+
+    .btn-add-to-cart,
+    .btn-notify {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 0.95rem;
+    }
+
+    .btn-add-to-cart {
+        background-color: var(--primary-teal);
+        color: var(--white);
+    }
+
+    .btn-add-to-cart:hover {
+        background-color: var(--dark-teal);
+    }
+
+    .btn-notify {
+        background-color: var(--sage-green);
+        color: var(--text-dark);
+    }
+
+    .btn-notify:hover {
+        background-color: #96b574;
+    }
+
+    /* Why Choose Us */
+    .why-choose-section {
+        background: linear-gradient(135deg, #f0f8f9 0%, var(--cream) 100%);
+        padding: 60px 20px;
+        margin-top: 40px;
+    }
+
+    .why-choose-section h2 {
+        text-align: center;
+        color: var(--dark-teal);
+        font-size: 2rem;
+        margin-bottom: 40px;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .feature {
+        text-align: center;
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .feature h3 {
+        color: var(--primary-teal);
+        margin: 10px 0;
+        font-size: 1.1rem;
+    }
+
+    .feature p {
+        color: var(--text-light);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .hero-text h1 {
+            font-size: 2rem;
+        }
+
+        .hero-search {
+            flex-direction: column;
+        }
+
+        .quick-services {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+</style>
+
+<script>
+    function addToCart(productId, productName) {
+        alert(`Added ${productName} to cart! (Feature coming soon)`);
+    }
+
+    function notifyWhenAvailable(productId) {
+        alert(`You will be notified when this product is back in stock! (Feature coming soon)`);
+    }
+</script>

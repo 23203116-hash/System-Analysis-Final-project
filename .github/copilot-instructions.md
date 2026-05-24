@@ -1,0 +1,5 @@
+- ASP.NET Core MVC app targeting .NET 9.
+- Build with `dotnet build`.
+- Run locally with `dotnet run`.
+- Main entry point: `Program.cs`.
+- MVC folders: `Controllers`, `Models`, and `Views`.

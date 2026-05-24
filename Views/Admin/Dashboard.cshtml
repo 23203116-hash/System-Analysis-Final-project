@@ -1,0 +1,71 @@
+@using well_fresh_pharma.Helpers
+@{ ViewData["Title"] = "Admin Dashboard"; }
+
+<div class="container-fluid py-4 px-4">
+    <div class="page-title animate-in">Admin Dashboard</div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3 animate-in">
+            <div class="kpi-card kpi-teal">
+                <div class="kpi-icon">💊</div>
+                <div class="kpi-value">@ViewBag.TotalProducts</div>
+                <div class="kpi-label">Total Products</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 animate-in2">
+            <div class="kpi-card kpi-blue">
+                <div class="kpi-icon">📦</div>
+                <div class="kpi-value">@ViewBag.TotalOrders</div>
+                <div class="kpi-label">Total Orders</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 animate-in3">
+            <div class="kpi-card kpi-orange">
+                <div class="kpi-icon">⏳</div>
+                <div class="kpi-value">@ViewBag.PendingOrders</div>
+                <div class="kpi-label">Pending Orders</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 animate-in3">
+            <div class="kpi-card kpi-green">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-value" style="font-size:1.4rem;">@CurrencyHelper.ToTaka((decimal)ViewBag.TodaySales)</div>
+                <div class="kpi-label">Today's Sales</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm animate-in2" style="border-radius:12px; border:none;">
+        <div class="card-body p-4">
+            <h5 class="mb-3" style="color:var(--teal-dark); font-weight:700;">Quick Actions</h5>
+            <div class="d-flex flex-wrap gap-3">
+                <a asp-controller="Products" asp-action="Manage"
+                   class="btn btn-teal px-4 py-2 d-flex align-items-center gap-2">
+                    💊 Medicines
+                </a>
+                <a asp-controller="Billing" asp-action="Pos"
+                   class="btn btn-success px-4 py-2 d-flex align-items-center gap-2">
+                    🧾 Billing POS
+                </a>
+                <a asp-controller="Orders" asp-action="Manage"
+                   class="btn btn-warning px-4 py-2 d-flex align-items-center gap-2">
+                    📦 Online Orders
+                    @if ((int)ViewBag.PendingOrders > 0)
+                    {
+                        <span class="badge bg-danger ms-1">@ViewBag.PendingOrders</span>
+                    }
+                </a>
+                <a asp-controller="Prescriptions" asp-action="Manage"
+                   class="btn btn-info px-4 py-2 d-flex align-items-center gap-2">
+                    📋 Prescriptions
+                </a>
+                <a asp-controller="Billing" asp-action="History"
+                   class="btn btn-outline-secondary px-4 py-2 d-flex align-items-center gap-2">
+                    📊 Sales History
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
